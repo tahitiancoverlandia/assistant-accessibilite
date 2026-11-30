@@ -267,6 +267,9 @@ details.tool[open]>summary .opt:last-child{display:none}
 .adv label{margin-top:8px}
 @media (max-width:520px){.card{padding:18px}.step{grid-template-columns:26px minmax(0,1fr)}.num{width:26px;height:26px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* blocs techniques masqués : l'analyse tourne en arrière-plan ; « Mesurer un contraste » s'ouvre depuis le résultat */
+body.quiet #ai-box,body.quiet #ocr-box,body.quiet #ext-box{display:none!important}
+#pip-box:not(.open){display:none!important}
 /* surfaces remplies : dégradé bleu FDJ animé */
 .mark,.btn.primary,.btn.magic,.drop .ic,.toast,.step.current .num,.step .now,.progress .bar2 i,.chip b{background-image:var(--grad);background-size:300% 100%;animation:fdjflow 6s ease-in-out infinite;color:#fff}
 .chip b{border-color:transparent}
@@ -772,7 +775,7 @@ function goTo(kind){
   let t=null;
   if(kind==="alt"){ const i=state.media.findIndex((_,k)=>(state.alts[k]||"").trim().length<20); t=document.getElementById("alt-"+(i<0?0:i)); }
   else if(kind==="cap") t=$("#caption");
-  else if(kind==="pick"){ t=$("#pip-box"); if(!state.pickMode){ state.pick=[]; state.pickMode=1; renderPick(); } }
+  else if(kind==="pick"){ t=$("#pip-box"); t.classList.add("open"); if(!state.pickMode){ state.pick=[]; state.pickMode=1; renderPick(); } }
   else if(kind==="file") t=$("#btn-change");
   if(!t||t.closest("[hidden]")) return;
   t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});
@@ -887,7 +890,7 @@ function render(){
 }
 
 /* ---------- fichiers ---------- */
-function resetChecks(){ state.finished=null; state.noSrt=false; state.aiSource=null; if(window.__onReset) window.__onReset(); state.ai=null; state.elements=null; state.elementsSource=null; state.flash=null; state.pick=[]; state.pickMode=0; state.checked=new Set(); state.sel=0; state.srt=null; state.srtName=""; }
+function resetChecks(){ $("#pip-box").classList.remove("open"); state.finished=null; state.noSrt=false; state.aiSource=null; if(window.__onReset) window.__onReset(); state.ai=null; state.elements=null; state.elementsSource=null; state.flash=null; state.pick=[]; state.pickMode=0; state.checked=new Set(); state.sel=0; state.srt=null; state.srtName=""; }
 async function handleFiles(files){
   const list=[...files]; if(!list.length) return;
   const vids=list.filter(f=>f.type.startsWith("video/")), imgs=list.filter(f=>f.type.startsWith("image/"));
@@ -1053,7 +1056,7 @@ async function runOcr(){
     busyEnd(els.length?`Analyse terminée : ${els.length} ligne${els.length>1?"s":""} de texte lue${els.length>1?"s":""} et mesurée${els.length>1?"s":""}.`:"Analyse terminée : aucun texte lisible trouvé automatiquement.");
   }catch(e){
     busyEnd(null);
-    $("#ocr-msg").textContent="La lecture automatique n'a pas pu se lancer (connexion ?). Les autres contrôles marchent.";
+    $("#ocr-msg").textContent="La lecture automatique n'a pas pu se lancer (connexion ?). Les autres contrôles marchent."; if(RELAY) setStatus($("#ocr-msg").textContent);
   }finally{ $("#btn-ocr").disabled=false; }
 }
 $("#btn-ocr").onclick=runOcr;
@@ -1066,7 +1069,7 @@ const PROV={
   claude:{name:"Claude (Anthropic)",model:"claude-sonnet-5-5",keyUrl:"https://console.anthropic.com/settings/keys",keyHelp:"Payant (quelques centimes par analyse). Va sur console.anthropic.com, rubrique API Keys, crée une clé et copie-la."}
 };
 const LS=(k,v)=>{ try{ if(v===undefined) return localStorage.getItem(k); if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v); }catch{ return null; } };
-if(RELAY){ const o=document.createElement("option"); o.value="relais"; o.textContent="Claude, inclus (aucune clé à créer)"; $("#ai-prov").prepend(o);
+if(RELAY){ document.body.classList.add("quiet"); const o=document.createElement("option"); o.value="relais"; o.textContent="Claude, inclus (aucune clé à créer)"; $("#ai-prov").prepend(o);
   const s=$("#ext-box > summary strong"); if(s){ s.firstChild.textContent="Analyse complète par Claude "; const op=s.querySelector(".opt"); if(op) op.textContent="(automatique)"; }
   const p=$("#ext-box > p"); if(p) p.textContent="Claude propose une description pour chaque image, vérifie la tienne et mesure les contrastes. Elle se lance toute seule à chaque dépôt (20 à 60 secondes). Aucune clé ni aucun compte à créer."; }
 function syncProv(){
@@ -1169,7 +1172,7 @@ $("#ai-run").onclick=async()=>{
     $("#ai-msg").textContent=`Analyse terminée avec ${PROV[prov].name}.`; busyEnd(`Analyse terminée avec ${PROV[prov].name}.`);
   }catch(e){
     if(e?.name==="AbortError") $("#ai-msg").textContent="Analyse arrêtée.";
-    else if(e?.relay) $("#ai-msg").textContent=String(e.message);
+    else if(e?.relay){ $("#ai-msg").textContent=String(e.message); setStatus("Analyse par Claude impossible : "+String(e.message)); }
     else { const m=String(e?.message||e); $("#ai-msg").textContent = /key|api.?key|401|403|permission|unauth|invalid x-api/i.test(m) ? "La clé est refusée : vérifie que tu l'as copiée en entier, ou crée-en une nouvelle." : /quota|rate|429|limit/i.test(m) ? "Limite d'utilisation atteinte : réessaie plus tard." : /model|not found|404/i.test(m) ? "Ce modèle n'est pas disponible : remets le modèle proposé par défaut." : /Failed to fetch|NetworkError/i.test(m) ? "Impossible de joindre le service : vérifie ta connexion." : "L'analyse a échoué : "+m.slice(0,140); }
   }finally{ if(state.busy) busyEnd(null); $("#ai-run").disabled=false; $("#ai-stop").hidden=true; extCtl=null; }
 };
