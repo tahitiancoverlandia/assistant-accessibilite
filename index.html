@@ -9,65 +9,61 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:ital,wght@0,700;0,800;0,900;1,800;1,900&display=swap">
 <style>
-/* Mise en page : à gauche « Ta publication » en 3 étapes guidées, à droite « Résultat » trié par action (à corriger, à vérifier, c'est bon). */
+/* Thème sombre inspiré de higgsfield.ai : fond quasi noir, cartes anthracite, accent vert citron, titres en capitales. */
 :root{
-  --bg:#F6F7F9; --surface:#FFFFFF; --soft:#F1F3F6; --line:#E5E8EE; --ink:#0F1728; --muted:#545E70; --faint:#7E8798;
-  --accent:#2952E3; --accent-ink:#FFFFFF; --accent-soft:#EAF0FF; --sun:#FFC400; --sun-soft:#FFFBEA;
-  --fix:#C8281E; --fix-soft:#FDECEB; --check:#9A5300; --check-soft:#FFF4E2; --ok:#0A7A4B; --ok-soft:#E7F6EE;
-  --shadow:0 1px 2px rgba(16,24,40,.04),0 4px 16px rgba(16,24,40,.06);
-  --f-head:"Plus Jakarta Sans","Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --bg:#0F1113; --surface:#1A1C1E; --soft:#24272A; --line:rgba(255,255,255,.08); --ink:#FFFFFF; --muted:rgba(255,255,255,.66); --faint:rgba(255,255,255,.52);
+  --accent:#D1FE17; --accent-ink:#0A0A0A; --accent-soft:rgba(209,254,23,.10); --sun:#D1FE17; --sun-soft:rgba(209,254,23,.045);
+  --fix:#FF6B6B; --fix-soft:rgba(255,107,107,.12); --check:#FFB547; --check-soft:rgba(255,181,71,.12); --ok:#3DDC97; --ok-soft:rgba(61,220,151,.12);
+  --on-color:#0A0A0A; --shadow:none;
+  --f-head:"Inter Tight","Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
   --f-body:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  color-scheme:dark;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0B0F17; --surface:#121826; --soft:#192133; --line:#243049; --ink:#EEF2F8; --muted:#A9B3C6; --faint:#7F8AA2;
-  --accent:#7C9BFF; --accent-ink:#0B1020; --accent-soft:#1B2547; --sun:#FFC400; --sun-soft:#2A2410;
-  --fix:#FF8A80; --fix-soft:#3A1715; --check:#FFC266; --check-soft:#36260E; --ok:#5FD49B; --ok-soft:#102E20;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25); color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0B0F17; --surface:#121826; --soft:#192133; --line:#243049; --ink:#EEF2F8; --muted:#A9B3C6; --faint:#7F8AA2;
-  --accent:#7C9BFF; --accent-ink:#0B1020; --accent-soft:#1B2547; --sun:#FFC400; --sun-soft:#2A2410;
-  --fix:#FF8A80; --fix-soft:#3A1715; --check:#FFC266; --check-soft:#36260E; --ok:#5FD49B; --ok-soft:#102E20;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25); color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(900px 420px at 50% -160px,rgba(209,254,23,.13),transparent 70%) no-repeat,var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
+::selection{background:var(--accent);color:var(--accent-ink)}
 button{font:inherit}
-.in{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.in{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(15,17,19,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .bar .in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-head);font-weight:700;font-size:15.5px}
-.mark{width:28px;height:28px;border-radius:8px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center}
-.mark svg{width:16px;height:16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-head);font-weight:800;font-size:15px;letter-spacing:.01em}
+.mark{width:30px;height:30px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center}
+.mark svg{width:17px;height:17px}
 .pf{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--muted)}
-.seg{display:inline-flex;gap:2px;background:var(--soft);border:0;border-radius:10px;padding:3px;margin:0}
+.seg{display:inline-flex;gap:2px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:3px;margin:0}
 .seg label{position:relative}
 .seg input{position:absolute;opacity:0;pointer-events:none}
-.seg span{display:block;padding:6px 14px;border-radius:8px;font-weight:600;font-size:13.5px;color:var(--muted);cursor:pointer}
-.seg input:checked+span{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(16,24,40,.12)}
+.seg span{display:block;padding:6px 14px;border-radius:9px;font-weight:600;font-size:13.5px;color:var(--muted);cursor:pointer;transition:background .15s,color .15s}
+.seg span:hover{color:var(--ink)}
+.seg input:checked+span{background:rgba(255,255,255,.12);color:var(--ink)}
 .seg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:1px}
-.intro{padding-block:30px 22px}
-h1{font-family:var(--f-head);font-size:clamp(25px,3.2vw,36px);line-height:1.12;letter-spacing:-.02em;margin:0;text-wrap:balance}
-.intro p{color:var(--muted);margin:8px 0 0;max-width:62ch}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;padding-bottom:48px}
+.intro{padding-block:46px 30px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;padding:5px 10px 5px 6px;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:16px}
+.chip b{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:6px;border:1px solid var(--accent);color:var(--accent);font-size:12px}
+h1{font-family:var(--f-head);font-weight:900;text-transform:uppercase;font-size:clamp(30px,5vw,58px);line-height:.98;letter-spacing:-.015em;margin:0;text-wrap:balance;max-width:16ch}
+h1 em{font-style:italic;color:var(--accent)}
+.intro p{color:var(--muted);margin:14px 0 0;max-width:62ch;font-size:15.5px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;padding-bottom:56px}
 @media (max-width:940px){.grid{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:22px;min-width:0}
-h2{font-family:var(--f-head);font-size:19px;letter-spacing:-.01em;margin:0 0 4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0}
+h2{font-family:var(--f-head);font-weight:800;text-transform:uppercase;font-size:19px;letter-spacing:.01em;margin:0 0 4px}
 .card>.sub{color:var(--muted);font-size:13.5px;margin:0 0 18px}
 /* étapes */
 .step{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:16px 0;border-top:1px solid var(--line)}
 .step:first-of-type{border-top:0;padding-top:4px}
 .step{transition:background .2s,border-color .2s}
-.step.current{border:2px solid var(--sun);border-radius:14px;padding:14px 14px 16px;background:var(--sun-soft);margin-block:6px}
+.step.current{border:1.5px solid var(--sun);border-radius:14px;padding:14px 14px 16px;background:var(--sun-soft);box-shadow:0 0 0 4px rgba(209,254,23,.07),0 0 32px rgba(209,254,23,.06);margin-block:6px}
 .step.current+.step{border-top:0}
-.step.current .num{background:var(--sun);color:#3A2A00}
-.step .now{display:none;margin-left:8px;font-size:11px;font-weight:700;background:var(--sun);color:#3A2A00;border-radius:99px;padding:1px 8px;vertical-align:2px}
+.step.current .num{background:var(--sun);color:var(--accent-ink)}
+.step .now{display:none;margin-left:8px;font-size:10.5px;font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:.03em;background:var(--sun);color:var(--accent-ink);border-radius:5px;padding:1px 7px;vertical-align:2px}
 .step.current .now{display:inline-block}
 .progress{display:flex;align-items:center;gap:10px;margin:0 0 14px}
 .progress .bar2{flex:1;height:6px;border-radius:99px;background:var(--soft);overflow:hidden}
-.progress .bar2 i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .3s}
+.progress .bar2 i{display:block;height:100%;background:var(--accent);box-shadow:0 0 10px rgba(209,254,23,.5);border-radius:99px;transition:width .3s}
 .progress span{font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
 .igprev{margin-top:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px}
 .igprev .lab{font-size:11.5px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;display:flex;justify-content:space-between;gap:8px}
@@ -77,27 +73,27 @@ h2{font-family:var(--f-head);font-size:19px;letter-spacing:-.01em;margin:0 0 4px
 .flash-target{animation:flashT 1.4s ease}
 @keyframes flashT{0%,100%{box-shadow:0 0 0 0 transparent}30%{box-shadow:0 0 0 4px var(--sun)}}
 .pvwrap{position:relative;display:inline-block;max-width:100%;line-height:0}
-.scan{position:absolute;inset:0;overflow:hidden;background:rgba(11,15,23,.28);line-height:1.4}
-.scan .sweep{position:absolute;left:0;right:0;height:26%;top:-26%;background:linear-gradient(to bottom,transparent,rgba(255,196,0,.0) 10%,rgba(255,196,0,.55) 50%,rgba(255,196,0,0) 90%,transparent);border-bottom:2px solid rgba(255,196,0,.95);animation:sweep 1.7s cubic-bezier(.45,0,.55,1) infinite}
+.scan{position:absolute;inset:0;overflow:hidden;background:rgba(10,10,10,.35);line-height:1.4}
+.scan .sweep{position:absolute;left:0;right:0;height:26%;top:-26%;background:linear-gradient(to bottom,transparent,rgba(209,254,23,.0) 10%,rgba(209,254,23,.55) 50%,rgba(209,254,23,0) 90%,transparent);border-bottom:2px solid rgba(209,254,23,.95);animation:sweep 1.7s cubic-bezier(.45,0,.55,1) infinite}
 @keyframes sweep{from{top:-26%}to{top:100%}}
-.scan .pill{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;min-width:min(240px,86%);background:rgba(15,23,40,.86);color:#fff;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.scan .pill{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;min-width:min(240px,86%);background:rgba(15,17,19,.9);border:1px solid rgba(255,255,255,.1);color:#fff;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .scan .row{display:flex;align-items:center;gap:8px}
-.spin{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.3);border-top-color:#FFC400;animation:spin .8s linear infinite;flex:none}
+.spin{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.3);border-top-color:#D1FE17;animation:spin .8s linear infinite;flex:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 .scan .pbar{display:block;height:4px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
-.scan .pbar i{display:block;height:100%;width:0;background:#FFC400;border-radius:99px;transition:width .25s}
+.scan .pbar i{display:block;height:100%;width:0;background:#D1FE17;border-radius:99px;transition:width .25s}
 .scan.indet .pbar i{width:35%!important;animation:indet 1.2s ease-in-out infinite}
 @keyframes indet{from{transform:translateX(-100%)}to{transform:translateX(290%)}}
-.doneov{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,122,75,.22);line-height:1.3;animation:doneFade 2.8s ease forwards;pointer-events:none}
-.doneov .badge{display:flex;flex-direction:column;align-items:center;gap:8px;background:rgba(255,255,255,.96);color:#0A7A4B;border-radius:16px;padding:16px 22px;font-weight:700;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
-.doneov .ck{width:46px;height:46px;border-radius:50%;background:#0A7A4B;color:#fff;display:grid;place-items:center}
+.doneov{position:absolute;inset:0;display:grid;place-items:center;background:rgba(61,220,151,.16);line-height:1.3;animation:doneFade 2.8s ease forwards;pointer-events:none}
+.doneov .badge{display:flex;flex-direction:column;align-items:center;gap:8px;background:#1A1C1E;border:1px solid rgba(255,255,255,.1);color:#3DDC97;border-radius:16px;padding:16px 22px;font-weight:700;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+.doneov .ck{width:46px;height:46px;border-radius:50%;background:#3DDC97;color:#0A0A0A;display:grid;place-items:center}
 .doneov .ck svg{width:26px;height:26px;stroke-dasharray:30;stroke-dashoffset:30;animation:draw .5s .2s ease forwards}
 @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes doneFade{0%,70%{opacity:1}100%{opacity:0}}
 .boxes{position:absolute;inset:0;pointer-events:none}
-.bx{position:absolute;border:2px solid #0A7A4B;border-radius:4px;background:rgba(10,122,75,.10);animation:bxIn .4s ease both}
-.bx.bad{border-color:#E5484D;background:rgba(229,72,77,.14)}
+.bx{position:absolute;border:2px solid #3DDC97;border-radius:4px;background:rgba(61,220,151,.12);animation:bxIn .4s ease both}
+.bx.bad{border-color:#FF6B6B;background:rgba(255,107,107,.16)}
 @keyframes bxIn{from{opacity:0;transform:scale(1.15)}to{opacity:1;transform:scale(1)}}
 .boxtog{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;color:var(--muted);cursor:pointer}
 .boxtog input{accent-color:var(--accent);width:16px;height:16px;margin:0}
@@ -112,13 +108,13 @@ h2{font-family:var(--f-head);font-size:19px;letter-spacing:-.01em;margin:0 0 4px
 .busy li.act{color:var(--ink);font-weight:600}
 .busy li.act .st{border-color:var(--line);border-top-color:var(--accent);animation:spin .8s linear infinite}
 .busy li.done{color:var(--muted)}
-.busy li.done .st{background:var(--ok);border-color:var(--ok);color:#fff}
+.busy li.done .st{background:var(--ok);border-color:var(--ok);color:var(--on-color)}
 .busy li.done .st svg{width:12px;height:12px}
 .busy li .pc{margin-left:auto;font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted)}
 .dim{opacity:.45;pointer-events:none;transition:opacity .2s}
 .finished{display:flex;align-items:center;gap:10px;background:var(--ok-soft);color:var(--ok);border-radius:12px;padding:10px 14px;font-weight:600;font-size:14px;margin-bottom:10px;animation:pop .4s ease}
 .finished svg{width:18px;height:18px;flex:none}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);z-index:9;display:flex;align-items:center;gap:10px;background:#0A7A4B;color:#fff;border-radius:12px;padding:12px 18px;font-weight:600;font-size:14.5px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;max-width:calc(100vw - 32px)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);z-index:9;display:flex;align-items:center;gap:10px;background:var(--accent);color:var(--accent-ink);border-radius:12px;padding:12px 18px;font-weight:600;font-size:14.5px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;max-width:calc(100vw - 32px)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .toast svg{width:18px;height:18px;flex:none}
 @media (max-width:940px){.toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
@@ -129,7 +125,7 @@ h2{font-family:var(--f-head);font-size:19px;letter-spacing:-.01em;margin:0 0 4px
 .capwrap .capscan .spin{border-color:var(--line);border-top-color:var(--accent)}
 @keyframes shimmer{from{background-position:120% 0}to{background-position:-120% 0}}
 .fixrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
-.btn.magic{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,var(--accent),#7A4BD6);color:#fff}
+.btn.magic{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#D1FE17,#5CF0B4);color:#0A0A0A}
 .btn.magic svg{width:16px;height:16px}
 .fixhint{font-size:12.5px;color:var(--faint)}
 .capdone{margin-top:10px;border:1px solid color-mix(in srgb,var(--ok) 35%,transparent);background:var(--ok-soft);border-radius:12px;padding:10px 12px;font-size:13.5px;animation:pop .35s ease}
@@ -141,24 +137,24 @@ h2{font-family:var(--f-head);font-size:19px;letter-spacing:-.01em;margin:0 0 4px
 .capdone.err{border-color:color-mix(in srgb,var(--fix) 35%,transparent);background:var(--fix-soft)}
 .capdone.err .h{color:var(--fix)}
 @media (prefers-reduced-motion:reduce){.capwrap .capscan{animation:none}}
-.mbar{position:fixed;left:0;right:0;bottom:0;z-index:6;display:none;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(16,24,40,.08)}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:6;display:none;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.4)}
 .mbar button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;border:0;background:none;color:var(--ink);font-weight:600;font-size:14.5px;cursor:pointer;padding:4px 0}
 .mbar .dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:8px}
 @media (max-width:940px){.mbar.on{display:block} main{padding-bottom:70px}}
 @media (prefers-reduced-motion:reduce){.flash-target{animation:none}}
-.num{width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--muted);font-weight:700;font-size:13.5px;display:grid;place-items:center}
-.step.done .num{background:var(--ok);color:#fff}
+.num{width:30px;height:30px;border-radius:9px;background:var(--soft);color:var(--muted);font-weight:700;font-size:13.5px;display:grid;place-items:center}
+.step.done .num{background:var(--ok);color:var(--on-color)}
 .step.done .num span{display:none}
 .step .num svg{width:15px;height:15px;display:none}
 .step.done .num svg{display:block}
-.step h3{margin:4px 0 2px;font-size:15.5px;font-weight:600}
+.step h3{margin:4px 0 2px;font-size:15.5px;font-weight:700}
 .hint{color:var(--muted);font-size:13.5px;margin:0 0 10px}
 .hint b{color:var(--ink);font-weight:600}
 .opt{font-weight:500;color:var(--faint);font-size:13px}
-.drop{border:1.5px dashed var(--line);background:var(--soft);border-radius:12px;padding:26px 16px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+.drop{border:1.5px dashed rgba(255,255,255,.16);background:rgba(255,255,255,.025);border-radius:12px;padding:26px 16px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
 .drop:hover,.drop.over{border-color:var(--accent);background:var(--accent-soft)}
 .drop:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.drop .ic{width:40px;height:40px;margin:0 auto 10px;border-radius:12px;background:var(--surface);display:grid;place-items:center;color:var(--accent);box-shadow:var(--shadow)}
+.drop .ic{width:44px;height:44px;margin:0 auto 12px;border-radius:12px;background:var(--accent);display:grid;place-items:center;color:var(--accent-ink);box-shadow:0 0 28px rgba(209,254,23,.25)}
 .drop .ic svg{width:20px;height:20px}
 .drop strong{display:block;font-weight:600}
 .drop p{margin:4px 0 0;color:var(--faint);font-size:13px}
@@ -197,31 +193,42 @@ input[type=file]{font-size:13px;color:var(--muted)}
 input[type=file]::file-selector-button{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 12px;margin-right:10px;cursor:pointer}
 .status{font-size:13px;color:var(--muted);margin:10px 0 0}
 .status:empty{display:none}
-.btn{font-weight:600;font-size:14px;border-radius:10px;padding:10px 16px;border:1px solid transparent;cursor:pointer}
+.btn{font-weight:700;font-size:14px;border-radius:10px;padding:10px 16px;border:1px solid transparent;cursor:pointer;transition:box-shadow .15s,filter .15s,background .15s}
 .btn:hover{filter:brightness(1.06)}
 .btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .btn.primary{background:var(--accent);color:var(--accent-ink)}
-.btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn.primary:hover,.btn.magic:hover{box-shadow:0 0 0 4px rgba(209,254,23,.16),0 0 24px rgba(209,254,23,.22)}
+.btn.ghost{background:rgba(255,255,255,.07);color:var(--ink);border-color:transparent}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
 .btn.small{padding:6px 12px;font-size:13px}
 .btn[disabled]{opacity:.55;cursor:not-allowed}
 /* résultat */
+.bp{display:grid;gap:6px;margin:10px 0 4px}
+.bp-row{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.bp-n{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-family:var(--f-head);font-weight:900;font-size:14px;background:var(--soft);color:var(--muted)}
+.bp-row.fix .bp-n{background:var(--fix);color:var(--on-color)} .bp-row.check .bp-n{background:var(--check);color:var(--on-color)} .bp-row.ok .bp-n{background:var(--ok);color:var(--on-color)}
+.bp-t{font-weight:700;font-size:14.5px;line-height:1.3}
+.bp-t small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);margin-top:2px}
+.bp-v{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;border-radius:6px;padding:3px 8px;white-space:nowrap}
+.bp-row.fix .bp-v{background:var(--fix-soft);color:var(--fix)} .bp-row.check .bp-v{background:var(--check-soft);color:var(--check)} .bp-row.ok .bp-v{background:var(--ok-soft);color:var(--ok)} .bp-row.na .bp-v{background:rgba(255,255,255,.06);color:var(--faint)}
+@media (max-width:420px){.bp-row{grid-template-columns:30px minmax(0,1fr)}.bp-v{grid-column:2;justify-self:start}}
 .empty{text-align:center;padding:30px 10px 16px}
-.empty .big{width:56px;height:56px;border-radius:16px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin:0 auto 14px}
+.empty .big{width:56px;height:56px;border-radius:16px;background:var(--accent-soft);border:1px solid rgba(209,254,23,.25);color:var(--accent);display:grid;place-items:center;margin:0 auto 14px}
 .empty .big svg{width:26px;height:26px}
-.empty h3{margin:0 0 6px;font-size:17px;font-family:var(--f-head)}
+.empty h3{margin:0 0 6px;font-size:18px;font-family:var(--f-head);font-weight:800;text-transform:uppercase}
 .empty p{color:var(--muted);margin:0 auto 16px;max-width:42ch;font-size:14px}
 .head{display:flex;gap:14px;align-items:center;border-radius:14px;padding:16px;margin-bottom:6px}
 .head.fix{background:var(--fix-soft)} .head.check{background:var(--check-soft)} .head.ok{background:var(--ok-soft)}
-.head .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;color:#fff}
+.head .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;color:var(--on-color)}
 .head.fix .ic{background:var(--fix)} .head.check .ic{background:var(--check)} .head.ok .ic{background:var(--ok)}
 .head .ic svg{width:22px;height:22px}
-.head strong{display:block;font-family:var(--f-head);font-size:18px;line-height:1.25}
+.head strong{display:block;font-family:var(--f-head);font-weight:800;text-transform:uppercase;font-size:18px;line-height:1.2;letter-spacing:.01em}
 .head.fix strong{color:var(--fix)} .head.check strong{color:var(--check)} .head.ok strong{color:var(--ok)}
 .head span{font-size:13.5px;color:var(--muted)}
-.grp-h{display:flex;align-items:center;gap:8px;margin:22px 0 10px;font-size:14px;font-weight:700}
-.grp-h .c{min-width:22px;height:22px;border-radius:99px;display:inline-grid;place-items:center;font-size:12px;padding:0 7px;color:#fff}
+.grp-h{display:flex;align-items:center;gap:8px;margin:22px 0 10px;font-family:var(--f-head);font-size:13.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.grp-h .c{min-width:22px;height:22px;border-radius:99px;display:inline-grid;place-items:center;font-size:12px;padding:0 7px;color:var(--on-color)}
 .grp-h.fix .c{background:var(--fix)} .grp-h.check .c{background:var(--check)} .grp-h.ok .c{background:var(--ok)}
-.item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.item{border:1px solid var(--line);background:rgba(255,255,255,.02);border-radius:12px;padding:12px 14px;margin-bottom:8px}
 .item.fix{border-left:4px solid var(--fix)}
 .item .t{font-weight:600}
 .item .tag,.chk .tag{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:2px}
@@ -272,14 +279,15 @@ details.tool[open]>summary .opt:last-child{display:none}
 
 <main class="in">
   <section class="intro">
-    <h1>Ta publication est-elle accessible à tous&nbsp;?</h1>
-    <p>Ajoute ton visuel et ta légende : l'outil te dit ce qu'il faut corriger avant de publier, en suivant la fiche de contrôle. Rien n'est envoyé, tout reste dans ton navigateur.</p>
+    <span class="chip"><b>4</b>bonnes pratiques · Instagram &amp; Facebook</span>
+    <h1>Ta publication est-elle <em>accessible</em> à&nbsp;tous&nbsp;?</h1>
+    <p>Ajoute ton visuel et ta légende : l'outil vérifie les 4 bonnes pratiques d'accessibilité (texte alternatif, texte structuré, contrastes, liens explicites) et te dit quoi corriger avant de publier. Rien n'est envoyé, tout reste dans ton navigateur.</p>
   </section>
 
   <div class="grid">
     <section class="card" aria-labelledby="h-pub">
       <h2 id="h-pub">Ta publication</h2>
-      <p class="sub">Suis les étapes : le cadre jaune montre ce qu'il reste à faire. Le résultat se met à jour tout seul.</p>
+      <p class="sub">Suis les étapes : le cadre vert montre ce qu'il reste à faire. Le résultat se met à jour tout seul.</p>
       <div class="progress" aria-live="polite"><div class="bar2" aria-hidden="true"><i id="prog-bar" style="width:0%"></i></div><span id="prog-txt">Étape 1 sur 3</span></div>
 
       <div class="step" id="st1">
@@ -299,7 +307,7 @@ details.tool[open]>summary .opt:last-child{display:none}
           <div id="media" hidden>
             <div class="preview" id="preview"></div>
             <div class="strip" id="strip"></div>
-            <label class="boxtog" id="bx-tog" hidden><input type="checkbox" id="bx-chk" checked> Montrer les textes repérés <span class="lg"><i style="background:#0A7A4B"></i>lisible</span> <span class="lg"><i style="background:#E5484D"></i>trop peu contrasté</span></label>
+            <label class="boxtog" id="bx-tog" hidden><input type="checkbox" id="bx-chk" checked> Montrer les textes repérés <span class="lg"><i style="background:#3DDC97"></i>lisible</span> <span class="lg"><i style="background:#FF6B6B"></i>trop peu contrasté</span></label>
             <div class="mediabar"><span id="meta"></span><button class="btn ghost small" id="btn-change" type="button">Changer de fichier</button></div>
             <div class="note" id="ex-note" hidden><span>Exemple : un faux visuel avec des erreurs volontaires.</span><button class="linkbtn" type="button" id="btn-clear">Effacer l'exemple</button></div>
             <div class="tool" id="pip-box">
@@ -313,7 +321,7 @@ details.tool[open]>summary .opt:last-child{display:none}
             </div>
             <details class="tool" id="ext-box">
               <summary class="tool-h" style="cursor:pointer;list-style:none"><strong>Analyse complète par une IA <span class="opt">(optionnel)</span></strong><span class="opt">ouvrir</span></summary>
-              <p>Ajoute la description proposée, le contrôle du -18, de la mise en garde et des couleurs. Il faut une clé (un code personnel) du service choisi : elle reste enregistrée dans ce navigateur uniquement.</p>
+              <p>Propose une description pour chaque image et vérifie que la tienne correspond bien au visuel. Il faut une clé (un code personnel) du service choisi : elle reste enregistrée dans ce navigateur uniquement.</p>
               <div class="aigrid">
                 <label>Service<select id="ai-prov"><option value="gemini">Gemini (Google), gratuit</option><option value="openai">ChatGPT (OpenAI)</option><option value="claude">Claude (Anthropic)</option></select></label>
                 <label>Clé<input type="password" id="ai-key" autocomplete="off" spellcheck="false" placeholder="Colle ta clé ici"></label>
@@ -336,7 +344,7 @@ details.tool[open]>summary .opt:last-child{display:none}
           <h3><label for="caption">Colle ta légende</label><span class="now">À faire</span></h3>
           <p class="hint">Le texte exact que tu vas publier sous le visuel, avec les hashtags.</p>
           <div class="capwrap" id="capwrap"><textarea id="caption" rows="5" placeholder="Ex. Jackpot de 2,8 milliards de francs ce samedi. Jouer comporte des risques."></textarea><div class="capscan" aria-hidden="true"><span class="spin"></span><span id="capscan-t">Correction en cours…</span></div></div>
-          <div class="fixrow" id="fixcap-row"><button class="btn magic small" id="btn-fixcap" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg><span id="fixcap-l">Corriger la légende</span></button><span class="fixhint" id="fixcap-hint">Réécrit la légende selon les règles de la fiche, en un clic.</span></div>
+          <div class="fixrow" id="fixcap-row"><button class="btn magic small" id="btn-fixcap" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg><span id="fixcap-l">Corriger la légende</span></button><span class="fixhint" id="fixcap-hint">Structure la légende et rend les liens explicites, en un clic.</span></div>
           <div class="capdone" id="capdone" hidden></div>
           <div class="igprev" id="igprev" hidden><div class="lab"><span id="igprev-l">Ce qu'on voit sur Instagram avant « plus »</span><span id="igprev-n"></span></div><div class="txt" id="igprev-t"></div></div>
         </div>
@@ -355,10 +363,8 @@ details.tool[open]>summary .opt:last-child{display:none}
             <div class="alts" id="alts"><p class="hint" style="margin:0">Ajoute d'abord ton visuel (étape 1).</p></div>
           </div>
           <div id="srt-zone" hidden>
-            <h3>Ajoute les sous-titres <span class="opt">(fichier .srt, si tu l'as)</span><span class="now">À faire</span></h3>
-            <p class="hint">Le fichier texte des sous-titres de ta vidéo. Il permet de vérifier leur rythme et leur longueur.</p>
-            <input type="file" id="srt" accept=".srt,.vtt,text/plain" aria-label="Fichier de sous-titres"> <span id="srt-name" class="hint"></span>
-            <p class="hint" style="margin-top:8px"><button class="linkbtn" type="button" id="btn-nosrt">Je n'ai pas de fichier de sous-titres</button></p>
+            <h3>Décris ta vidéo dans la légende<span class="now">À faire</span></h3>
+            <p class="hint">Une vidéo n'a pas de texte alternatif sur Instagram et Facebook&nbsp;: c'est la légende qui sert de deuxième lecture. Ajoute une phrase qui dit ce qu'on voit (ex. « Dans la vidéo&nbsp;: les boules défilent, puis le jackpot apparaît »).</p>
           </div>
         </div>
       </div>
@@ -366,11 +372,11 @@ details.tool[open]>summary .opt:last-child{display:none}
 
     <section class="card" aria-labelledby="h-res">
       <h2 id="h-res">Résultat</h2>
-      <p class="sub">Ce qu'il faut corriger avant de publier, puis ce que tu dois vérifier toi-même.</p>
+      <p class="sub">Les 4 bonnes pratiques, une par ligne, puis le détail de ce qu'il faut corriger.</p>
       <div id="res-empty" class="empty">
         <div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg></div>
         <h3>Le résultat s'affiche ici</h3>
-        <p>Ajoute ton visuel et ta légende à gauche&nbsp;: chaque règle de la fiche de contrôle est vérifiée au fur et à mesure.</p>
+        <p>Ajoute ton visuel et ta légende à gauche&nbsp;: les 4 bonnes pratiques sont vérifiées au fur et à mesure.</p>
         <button class="btn primary" type="button" id="btn-ex2">Voir un exemple</button>
       </div>
       <div id="res" aria-live="polite" hidden></div>
@@ -380,7 +386,7 @@ details.tool[open]>summary .opt:last-child{display:none}
         <button class="btn ghost" id="btn-copy" type="button">Copier le rapport</button>
         <button class="btn ghost" id="btn-dl" type="button" hidden>Télécharger le rapport</button>
       </div>
-      <p class="foot">Les règles viennent de la fiche de contrôle accessibilité (RGAA et WCAG adaptés aux réseaux sociaux).</p>
+      <p class="foot">Les 4 bonnes pratiques : texte alternatif ou deuxième lecture, texte structuré, contrastes suffisants (4,5:1), liens explicites.</p>
     </section>
   </div>
 </main>
@@ -391,25 +397,30 @@ details.tool[open]>summary .opt:last-child{display:none}
 
 "use strict";
 const $ = (s) => document.querySelector(s);
-const ORDER=["1.1","1.2","1.3","1.4","1.5","1.6","1.7","2.1","2.2","2.3","2.4","2.5","3.1","3.2","3.3","3.4","3.5","P1","P2"];
+const ORDER=["1.1","1.4","1.2","2.2","3.2","1.5","3.5"];
+const BP=[{n:1,t:"Texte alternatif ou deuxième lecture",s:"Chaque visuel est décrit en texte.",ids:["1.1","1.4","1.2","2.2"]},
+ {n:2,t:"Texte structuré",s:"Légende découpée, avec des repères clairs.",ids:["3.2"]},
+ {n:3,t:"Contrastes suffisants",s:"Le texte se lit bien sur son fond (4,5:1).",ids:["1.5"]},
+ {n:4,t:"Liens explicites",s:"Le lien dit où il mène, jamais « cliquez ici ».",ids:["3.5"]}];
+const BP_OF={}; BP.forEach(p=>p.ids.forEach(id=>BP_OF[id]=p.n));
 const INFO={
  "1.1":{t:"Description de l'image (texte alternatif)",g:1,how:"Écris 1 à 2 phrases qui disent ce que montre l'image : le message, les chiffres et les dates. Instagram : Paramètres avancés > Écrire un texte alternatif. Facebook : Modifier la photo > Texte alternatif."},
- "1.2":{t:"Image purement décorative",g:1,how:"Sur les réseaux sociaux, écris quand même une description."},
+ "1.2":{t:"Visuel décoratif",g:1,how:"Sur les réseaux sociaux, écris quand même une description."},
  "1.3":{t:"Infos importantes aussi dans la légende",g:1,how:"Recopie dans la légende les gains, les dates, les conditions et la phrase de prévention (ex. « Jouer comporte des risques »). Le texte écrit dans l'image n'est pas lu aux personnes aveugles."},
  "1.4":{t:"Une description pour chaque image du carrousel",g:0,how:"Ajoute une description à chaque image, pas seulement à la première."},
  "1.5":{t:"Texte bien lisible sur son fond (contraste)",g:1,how:"Fonce le texte ou éclaircis le fond jusqu'à un contraste de 4,5:1 au moins. Vérifie avec « Mesurer un contraste », sous l'aperçu."},
  "1.6":{t:"Pas d'info donnée seulement par la couleur",g:0,how:"Ajoute un mot ou un symbole à côté de la couleur (ex. ✓ Gagné, ✕ Perdu)."},
  "1.7":{t:"Texte assez grand pour un téléphone",g:0,how:"Agrandis les petites mentions : environ 30 px minimum sur un visuel de 1080 px de large."},
  "2.1":{t:"Sous-titres présents et corrects",g:0,how:"Ajoute des sous-titres et relis les noms, les chiffres et les sigles. Chaque sous-titre : au moins 1 seconde à l'écran, 2 lignes maximum."},
- "2.2":{t:"La légende décrit la vidéo",g:0,how:"Ajoute une phrase qui dit ce qu'on voit (ex. « Dans la vidéo : les boules défilent, puis le jackpot apparaît »)."},
+ "2.2":{t:"La légende décrit la vidéo (deuxième lecture)",g:1,how:"Ajoute une phrase qui dit ce qu'on voit (ex. « Dans la vidéo : les boules défilent, puis le jackpot apparaît »)."},
  "2.3":{t:"Pas de clignotements rapides",g:0,how:"Ralentis ou adoucis l'effet : 3 flashs par seconde au maximum (risque pour les personnes épileptiques)."},
  "2.4":{t:"Texte affiché assez longtemps",g:0,how:"Compte environ 3 mots par seconde, un peu plus pour les chiffres."},
  "2.5":{t:"Fichier de sous-titres gardé",g:0,how:"Exporte un fichier .srt avec la vidéo et range-le avec la campagne."},
  "3.1":{t:"Message principal dès la première phrase",g:0,how:"Mets l'essentiel au début, en une phrase courte. Instagram coupe la légende vers 125 caractères."},
- "3.2":{t:"Légende découpée et lisible",g:1,how:"Passe à la ligne entre les idées, mets des tirets pour les listes, et n'utilise pas de police « fantaisie » copiée d'un site."},
+ "3.2":{t:"Légende structurée",g:1,how:"Fais de la première ligne un titre court, passe à la ligne entre les idées, mets des tirets pour les listes, et n'utilise pas de police « fantaisie » copiée d'un site."},
  "3.3":{t:"Hashtags avec une majuscule à chaque mot",g:0,how:"Écris #PlaisirDOffrir plutôt que #plaisirdoffrir : le lecteur d'écran lit alors les mots séparément."},
  "3.4":{t:"Peu d'emojis, jamais répétés",g:0,how:"Garde 1 à 3 emojis, jamais le même plusieurs fois : chacun est lu à voix haute."},
- "3.5":{t:"Liens clairs",g:1,how:"Dis où mène le lien (« Résultats sur notre site ») au lieu de « cliquez ici ». Sur Instagram, renvoie au lien en bio."},
+ "3.5":{t:"Liens explicites",g:1,how:"Dis où mène le lien (« Résultats sur notre site ») au lieu de « cliquez ici ». Sur Instagram, renvoie au lien en bio."},
  "P1":{t:"Pictogramme -18 visible",g:0,how:"Ajoute le pictogramme -18 sur le visuel."},
  "P2":{t:"Message de prévention visible",g:0,how:"Ajoute le message de mise en garde sur le visuel."}
 };
@@ -631,8 +642,11 @@ function evaluate(){
   else { const iss=[];
     if(cc.fancy) iss.push("Police « fantaisie » détectée (lettres grasses ou italiques spéciales) : le lecteur d'écran ne la lit pas.");
     if(cap.length>220 && cc.breaks===0) iss.push(`${cap.length} caractères sans aucun retour à la ligne : coupe en blocs courts.`);
-    const lvl=iss.length?"fix":cc.emojiBullets>=2?"check":"ok";
-    if(cc.emojiBullets>=2 && !iss.length) iss.push(`${cc.emojiBullets} lignes commencent par un emoji : préfère des tirets pour les listes.`);
+    const soft=[];
+    if(cc.emojiBullets>=2) soft.push(`${cc.emojiBullets} lignes commencent par un emoji : préfère des tirets pour les listes.`);
+    if(!iss.length && cap.length>140 && cc.breaks===0) soft.push(`${cap.length} caractères d'un seul bloc : fais de la première ligne un titre court, puis passe à la ligne entre les idées.`);
+    const lvl=iss.length?"fix":soft.length?"check":"ok";
+    if(!iss.length) iss.push(...soft);
     set("3.2",lvl,iss.length?iss.join("\n"):`Texte en ${cc.breaks+1} ligne(s), sans police spéciale.`); }
   // 3.3
   if(!cc.tags.length) set("3.3","na","Aucun hashtag.");
@@ -722,7 +736,7 @@ $("#preview").addEventListener("click",(e)=>{
 
 function steps(){
   const d1=state.media.length>0, d2=state.caption.trim().length>0;
-  const d3 = state.kind==="image" ? state.media.every((_,i)=>(state.alts[i]||"").trim().length>=20) : state.kind==="video" ? (!!state.srt||state.noSrt) : false;
+  const d3 = state.kind==="image" ? state.media.every((_,i)=>(state.alts[i]||"").trim().length>=20) : state.kind==="video" ? d2 : false;
   const done=[d1,d2,d3]; const cur=done.indexOf(false);
   ["#st1","#st2","#st3"].forEach((s,i)=>{ $(s).classList.toggle("done",done[i]); $(s).classList.toggle("current",i===cur); });
   const n=done.filter(Boolean).length; $("#prog-bar").style.width=(n/3*100)+"%";
@@ -744,7 +758,6 @@ function goTo(kind){
   let t=null;
   if(kind==="alt"){ const i=state.media.findIndex((_,k)=>(state.alts[k]||"").trim().length<20); t=document.getElementById("alt-"+(i<0?0:i)); }
   else if(kind==="cap") t=$("#caption");
-  else if(kind==="srt") t=$("#srt");
   else if(kind==="pick"){ t=$("#pip-box"); if(!state.pickMode){ state.pick=[]; state.pickMode=1; renderPick(); } }
   else if(kind==="file") t=$("#btn-change");
   if(!t||t.closest("[hidden]")) return;
@@ -754,9 +767,9 @@ function goTo(kind){
 }
 
 /* ---------- animation d'analyse ---------- */
-const BUSY_STEPS={ocr:["Lecture des textes du visuel","Mesure des contrastes et des tailles","Comparaison avec la légende"],
-  ia:["Préparation du visuel","Analyse par l'IA","Mesure des contrastes et des tailles"],
-  claude:["Préparation du visuel","Analyse par Claude","Mesure des contrastes et des tailles"],
+const BUSY_STEPS={ocr:["Lecture des textes du visuel","Mesure des contrastes","Vérification des 4 bonnes pratiques"],
+  ia:["Préparation du visuel","Analyse par l'IA","Mesure des contrastes"],
+  claude:["Préparation du visuel","Analyse par Claude","Mesure des contrastes"],
   flash:["Analyse des clignotements de la vidéo"]};
 state.busy=null; state.finished=null;
 const CK="M5 12.5l4.5 4.5L19 7.5";
@@ -802,6 +815,9 @@ function render(){
   if(!started){ $("#mbar").classList.remove("on"); return; }
   const fix=[],check=[],ok=[],na=[];
   for(const id of ORDER){ const r=R[id]; if(r.s==="fix") fix.push(id); else if(r.s==="check") (state.checked.has(id)?ok:check).push(id); else if(r.s==="ok") ok.push(id); else na.push(id); }
+  const bpState=(p)=>{ const st=p.ids.map(id=>{ const s=R[id].s; return s==="check"&&state.checked.has(id)?"ok":s; }); return st.includes("fix")?"fix":st.includes("check")?"check":st.includes("ok")?"ok":"na"; };
+  const BPS=BP.map(p=>({...p,st:bpState(p)})); state.lastBP=BPS;
+  const nFix=BPS.filter(p=>p.st==="fix").length, nChk=BPS.filter(p=>p.st==="check").length, nOk=BPS.filter(p=>p.st==="ok").length;
   const res=$("#res"); res.replaceChildren();
   if(state.busy){
     const card=el("div","busy"); card.id="busy-card"; const st=el("strong"); st.append(el("span","spin"),document.createTextNode("Analyse en cours…")); card.append(st);
@@ -810,15 +826,20 @@ function render(){
   } else if(state.finished){ const f=el("div","finished"); f.append(svg(CK),document.createTextNode(state.finished)); res.append(f); }
   const body=el("div",state.busy?"dim":""); const resRoot=res; 
   // bandeau
-  const head=el("div","head "+(fix.length?"fix":check.length?"check":"ok"));
-  const ic=el("div","ic"); ic.append(svg(fix.length?P_X:check.length?P_EYE:P_OK));
+  const head=el("div","head "+(nFix?"fix":nChk?"check":"ok"));
+  const ic=el("div","ic"); ic.append(svg(nFix?P_X:nChk?P_EYE:P_OK));
   const tx=el("div");
-  if(fix.length){ tx.append(el("strong",null,`${fix.length} ${fix.length>1?"choses":"chose"} à corriger avant de publier`)); tx.append(el("span",null,check.length?`Puis ${check.length} point${check.length>1?"s":""} à vérifier toi-même.`:"Le reste est bon.")); }
-  else if(check.length){ tx.append(el("strong",null,`Presque prêt : ${check.length} point${check.length>1?"s":""} à vérifier toi-même`)); tx.append(el("span",null,"Coche chaque point une fois vérifié.")); }
-  else { tx.append(el("strong",null,"Prêt à publier")); tx.append(el("span",null,`Les ${ok.length} règles qui concernent ce post sont respectées.`)); }
+  if(nFix){ tx.append(el("strong",null,`${nFix} bonne${nFix>1?"s":""} pratique${nFix>1?"s":""} sur 4 à corriger`)); tx.append(el("span",null,nChk?`Et ${nChk} à vérifier toi-même.`:"Le reste est bon.")); }
+  else if(nChk){ tx.append(el("strong",null,`Presque prêt : ${nChk} bonne${nChk>1?"s":""} pratique${nChk>1?"s":""} à vérifier`)); tx.append(el("span",null,"Coche chaque point une fois vérifié.")); }
+  else { tx.append(el("strong",null,"Prêt à publier")); tx.append(el("span",null,nOk===4?"Les 4 bonnes pratiques sont respectées.":`Les bonnes pratiques qui concernent ce post sont respectées.`)); }
   head.append(ic,tx); body.append(head);
-  const tagTxt=window.__TAG__||"Essentiel";
-  const title=(id)=>{ const t=el("div","t",INFO[id].t); if(INFO[id].g){ t.append(el("span","tag",tagTxt)); } return t; };
+  const VERD={fix:"À corriger",check:"À vérifier",ok:"Conforme",na:"Sans objet"};
+  const bpl=el("div","bp"); bpl.setAttribute("role","list");
+  for(const p of BPS){ const row=el("div","bp-row "+p.st); row.setAttribute("role","listitem"); const t=el("div","bp-t",p.t);
+    const why = p.st==="na" ? (p.ids.map(id=>R[id]).find(r=>r.s==="na"&&r.d)?.d||p.s) : p.s; t.append(el("small",null,why));
+    row.append(el("div","bp-n",String(p.n)),t,el("span","bp-v",VERD[p.st])); bpl.append(row); }
+  body.append(bpl);
+  const title=(id)=>{ const t=el("div","t",INFO[id].t); if(BP_OF[id]){ t.append(el("span","tag","Point "+BP_OF[id])); } return t; };
   if(fix.length){
     const h=el("div","grp-h fix"); h.append(el("span","c",String(fix.length)),document.createTextNode("À corriger")); body.append(h);
     for(const id of fix){ const r=R[id]; const it=el("div","item fix"); it.append(title(id)); if(r.d) it.append(el("div","why",r.d));
@@ -843,17 +864,16 @@ function render(){
       row.append(b); d.append(row); }
     body.append(d);
   }
-  if(na.length) body.append(el("p","na",`${na.length} règle${na.length>1?"s ne concernent":" ne concerne"} pas ce post (par exemple les règles sur les vidéos pour une image).`));
   res.append(body); updBusy(); renderBoxes();
   const mb=$("#mbar"); mb.classList.add("on");
-  $("#mbar-txt").textContent = fix.length?`${fix.length} à corriger`+(check.length?` · ${check.length} à vérifier`:""):check.length?`${check.length} à vérifier`:"Prêt à publier";
-  $("#mbar-dot").style.background = fix.length?"var(--fix)":check.length?"var(--check)":"var(--ok)";
+  $("#mbar-txt").textContent = fix.length?`${nFix}/4 à corriger`+(nChk?` · ${nChk} à vérifier`:""):nChk?`${nChk}/4 à vérifier`:"Prêt à publier";
+  $("#mbar-dot").style.background = nFix?"var(--fix)":nChk?"var(--check)":"var(--ok)";
   $("#btn-copyalt").hidden = state.kind!=="image" || !state.alts.some(a=>a&&a.trim());
   $("#btn-copycap").hidden = !state.caption.trim();
 }
 
 /* ---------- fichiers ---------- */
-function resetChecks(){ state.finished=null; state.noSrt=false; state.aiSource=null; if(window.__onReset) window.__onReset(); state.ai=null; state.elements=null; state.elementsSource=null; state.flash=null; state.pick=[]; state.pickMode=0; state.checked=new Set(); state.sel=0; state.srt=null; state.srtName=""; $("#srt-name").textContent=""; $("#srt").value=""; }
+function resetChecks(){ state.finished=null; state.noSrt=false; state.aiSource=null; if(window.__onReset) window.__onReset(); state.ai=null; state.elements=null; state.elementsSource=null; state.flash=null; state.pick=[]; state.pickMode=0; state.checked=new Set(); state.sel=0; state.srt=null; state.srtName=""; }
 async function handleFiles(files){
   const list=[...files]; if(!list.length) return;
   const vids=list.filter(f=>f.type.startsWith("video/")), imgs=list.filter(f=>f.type.startsWith("image/"));
@@ -866,7 +886,7 @@ async function handleFiles(files){
     else { state.media=await Promise.all(imgs.slice(0,10).map(loadImage)); state.kind="image"; state.alts=state.media.map(()=> ""); }
     renderMedia(); renderPick(); render(); setStatus(imgs.length>10?"Seules les 10 premières images sont gardées (limite d'un carrousel).":"");
     if(state.kind==="image" && window.__onImage) window.__onImage();
-    if(state.kind==="video") analyseFlashes(state.media[0]).then(()=>window.__onVideo&&window.__onVideo()).catch(()=>{ state.flashBusy=false; if(state.busy) busyEnd(null); setStatus("Impossible d'analyser les clignotements de cette vidéo."); render(); window.__onVideo&&window.__onVideo(); });
+    if(state.kind==="video" && window.__onVideo) window.__onVideo();
   }catch(err){ setStatus("Impossible de lire ce fichier. Essaie un autre format."); }
 }
 const drop=$("#drop"), fileIn=$("#file");
@@ -884,7 +904,7 @@ function syncAiCaption(){ const a=state.ai; if(!a) return; const cap=state.capti
   if(a.legende) delete a.legende; if(a.hashtags) delete a.hashtags; }
 $("#caption").oninput=(e)=>{ state.caption=e.target.value; syncAiCaption(); render(); };
 document.querySelectorAll('input[name=pf]').forEach(r=>r.onchange=()=>{ state.platform=r.value; render(); });
-$("#srt").onchange=async(e)=>{ const f=e.target.files[0]; if(!f) return; const cues=parseSRT(await f.text()); state.srt=cues.length?cues:null; state.srtName=f.name; $("#srt-name").textContent=cues.length?`${cues.length} sous-titres lus`:"Aucun sous-titre reconnu dans ce fichier"; render(); };
+
 
 /* ---------- exemple ---------- */
 function loadExample(){
@@ -904,7 +924,8 @@ function reportText(){
   L.push("Contrôle accessibilité · "+(state.platform==="instagram"?"Instagram":"Facebook")+" · "+new Date().toLocaleDateString("fr-FR"));
   L.push(state.kind==="video"?`Vidéo ${state.media[0].w}×${state.media[0].h}, ${fr(state.media[0].dur)} s`:state.kind==="image"?`${state.media.length} image(s)`:"Pas de visuel");
   const lab={fix:"À CORRIGER",check:"À VÉRIFIER",ok:"OK",na:"Sans objet"};
-  for(const id of ORDER){ const r=R[id]; const st=(r.s==="check"&&state.checked.has(id))?"OK (vérifié)":lab[r.s]; L.push("",`${st} · ${INFO[id].t}`); if(r.d&&r.s!=="na") L.push("   "+r.d.replace(/\n/g,"\n   ")); if(r.s==="fix") L.push("   Comment corriger : "+INFO[id].how); }
+  L.push("","LES 4 BONNES PRATIQUES"); for(const p of (state.lastBP||[])) L.push(`${p.n}. ${p.t} : ${lab[p.st]}`); L.push("","DÉTAIL");
+  for(const id of ORDER){ const r=R[id]; if(r.s==="na") continue; const st=(r.s==="check"&&state.checked.has(id))?"OK (vérifié)":lab[r.s]; L.push("",`${st} · ${INFO[id].t}`); if(r.d&&r.s!=="na") L.push("   "+r.d.replace(/\n/g,"\n   ")); if(r.s==="fix") L.push("   Comment corriger : "+INFO[id].how); }
   return L.join("\n");
 }
 async function copyText(t,okMsg){ try{ await navigator.clipboard.writeText(t); setStatus(okMsg); }catch{ setStatus("Copie impossible ici : sélectionne le texte et fais Cmd+C."); } }
@@ -915,15 +936,10 @@ $("#bx-chk").onchange=renderBoxes;
 let capCtl=null, capPrev=null;
 function capPrompt(){
   const ig=state.platform==="instagram"; const infos=(state.ai?.infos_cles||[]).filter(Boolean);
-  return `Tu corriges la légende d'une publication ${ig?"Instagram":"Facebook"} de jeux d'argent pour qu'elle respecte ces règles d'accessibilité :
-1. L'information principale (gain, montant, date) dans la première phrase, courte.${ig?" Instagram coupe la légende vers 125 caractères : la première ligne doit tenir dedans.":""}
-2. Texte structuré : paragraphes courts séparés par une ligne vide, listes avec des tirets « - » (pas d'emojis en début de ligne), aucune police « fantaisie » (lettres Unicode spéciales grasses ou italiques), pas de majuscules sur des phrases entières.
-3. Hashtags en fin de légende, avec une majuscule à chaque mot (#PlaisirDOffrir).
-4. Au maximum 3 emojis, jamais le même deux fois, jamais à la place d'un mot.
-5. Liens explicites : jamais « cliquez ici ».${ig?" Sur Instagram, un lien n'est pas cliquable : renvoie au « lien en bio ».":""}
-6. Une mention de prévention doit être présente. Si la légende en a déjà une, garde-la telle quelle. Sinon, ajoute à la fin : « Les jeux d'argent et de hasard peuvent être dangereux : pertes d'argent, conflits familiaux, addiction… Retrouvez nos conseils sur joueurs-info-service.fr »
-${infos.length?`7. Ces informations sont écrites sur le visuel ; si elles manquent dans la légende, ajoute-les : ${infos.join(" · ")}.
-`:""}Ne change pas le sens, n'invente aucune information (gain, date, lieu, condition), garde le même ton et le même tutoiement ou vouvoiement, en français.
+  return `Tu corriges la légende d'une publication ${ig?"Instagram":"Facebook"} de jeux d'argent pour qu'elle respecte ces deux bonnes pratiques d'accessibilité :
+1. Texte structuré : une première ligne courte qui sert de titre, puis des paragraphes courts séparés par une ligne vide, des listes avec des tirets « - » (pas d'emojis en début de ligne), aucune police « fantaisie » (lettres Unicode spéciales grasses ou italiques), pas de majuscules sur des phrases entières.
+2. Liens explicites : le lien dit où il mène, jamais « cliquez ici ».${ig?" Sur Instagram, un lien n'est pas cliquable : renvoie au « lien en bio ».":""}
+Garde toutes les informations de la légende (y compris les hashtags et la mention de prévention si elles y sont). Ne change pas le sens, n'invente aucune information (gain, date, lieu, condition), garde le même ton et le même tutoiement ou vouvoiement, en français.
 
 Légende actuelle, entre les balises :
 <legende>
@@ -959,7 +975,6 @@ $("#btn-fixcap").onclick=async()=>{
     else capMsg("err","La correction a échoué : réessaie.");
   }finally{ capCtl=null; $("#capwrap").classList.remove("working"); $("#caption").removeAttribute("aria-busy"); $("#fixcap-l").textContent="Corriger avec "+LLM_NAME; }
 };
-$("#btn-nosrt").onclick=()=>{ state.noSrt=true; render(); };
 $("#mbar-btn").onclick=()=>$("#h-res").scrollIntoView({behavior:"smooth",block:"start"});
 document.querySelectorAll('input[name=pf]').forEach(r=>r.addEventListener("change",()=>render()));
 $("#btn-copy").onclick=async()=>{ const t=reportText(); try{ await navigator.clipboard.writeText(t); setStatus("Rapport copié."); }catch{ setStatus("Copie impossible ici : utilise « Télécharger le rapport »."); } };
@@ -1019,7 +1034,7 @@ async function runOcr(){
       infos_cles:infos, infos_absentes_legende: state.caption.trim()?infos.filter(x=>!inCaption(x,state.caption)):[] };
     state.aiSource="ocr"; state.ocrText=full;
     state.elements=els; state.elementsSource="lecture automatique";
-    $("#ocr-msg").textContent = els.length ? `${els.length} ligne${els.length>1?"s":""} de texte lue${els.length>1?"s":""} : contraste et taille mesurés automatiquement.` : "Aucun texte lisible trouvé automatiquement. Utilise « Mesurer un contraste » pour les textes importants.";
+    $("#ocr-msg").textContent = els.length ? `${els.length} ligne${els.length>1?"s":""} de texte lue${els.length>1?"s":""} : contraste mesuré automatiquement.` : "Aucun texte lisible trouvé automatiquement. Utilise « Mesurer un contraste » pour les textes importants.";
     busyStep(2); await new Promise(r=>setTimeout(r,350));
     busyEnd(els.length?`Analyse terminée : ${els.length} ligne${els.length>1?"s":""} de texte lue${els.length>1?"s":""} et mesurée${els.length>1?"s":""}.`:"Analyse terminée : aucun texte lisible trouvé automatiquement.");
   }catch(e){
