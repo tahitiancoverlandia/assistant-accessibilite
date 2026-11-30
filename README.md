@@ -21,15 +21,12 @@ Le résultat s'affiche à droite : une ligne par bonne pratique (**conforme**, *
 
 Dès qu'une image est déposée, la **lecture automatique des textes** se lance (gratuite, dans le navigateur) : elle lit les textes du visuel et mesure leur contraste.
 
-## Analyse complète par une IA (optionnel)
+## Analyse complète par Claude (incluse)
 
-Pour obtenir en plus une description proposée et la vérification de la tienne, ouvrir « Analyse complète par une IA » et coller une clé personnelle :
+Dès qu'une image est déposée, l'outil l'envoie aussi à Claude (Anthropic), qui propose une description pour chaque image, vérifie celle qui a été saisie et repère les textes pour mesurer leurs contrastes. **Aucune clé ni aucun compte à créer** : l'analyse passe par un petit relais qui garde la clé du propriétaire de l'outil, avec un plafond de dépenses.
 
-- **Gemini (Google), gratuit dans la limite d'un quota :** aller sur https://aistudio.google.com/apikey, se connecter avec un compte Google, cliquer sur « Create API key », copier la clé et la coller dans l'outil.
-- **ChatGPT (OpenAI)** ou **Claude (Anthropic)** : payant, quelques centimes par analyse.
-
-La clé reste enregistrée dans le navigateur de la personne, nulle part ailleurs. Les images sont alors envoyées au service choisi : avec une clé gratuite, il peut s'en servir pour améliorer ses produits. À éviter pour des visuels confidentiels pas encore sortis.
+Il reste possible de choisir un autre service (Gemini, ChatGPT ou Claude avec sa propre clé) dans « Analyse complète par Claude ».
 
 ## Confidentialité
 
-Sans IA, rien n'est envoyé : tout se passe dans le navigateur. Un seul fichier, `index.html`.
+La lecture automatique des textes se fait dans le navigateur. Avec l'analyse par Claude, les images et la légende sont envoyées à Anthropic, qui ne les utilise pas pour entraîner ses modèles. Un seul fichier, `index.html`.

@@ -394,6 +394,7 @@ details.tool[open]>summary .opt:last-child{display:none}
 <div class="mbar" id="mbar"><button type="button" id="mbar-btn"><span><i class="dot" id="mbar-dot"></i><span id="mbar-txt"></span></span><span aria-hidden="true">Voir ↓</span></button></div>
 <script>
 (() => {
+window.__RELAY__="https://morning-sky-a115assistant-accessibilite-relais.tahitiancoverlandia.workers.dev";
 
 "use strict";
 const $ = (s) => document.querySelector(s);
@@ -1044,24 +1045,32 @@ async function runOcr(){
 }
 $("#btn-ocr").onclick=runOcr;
 /* ---------- analyse IA complète (optionnelle, avec la clé de chacun) ---------- */
+const RELAY=window.__RELAY__||"";
 const PROV={
+  relais:{name:"Claude",model:"",keyUrl:"",keyHelp:""},
   gemini:{name:"Gemini (Google)",model:"gemini-2.5-flash",keyUrl:"https://aistudio.google.com/apikey",keyHelp:"Gratuit dans la limite d'un quota. Va sur aistudio.google.com/apikey, connecte-toi avec un compte Google, clique sur « Create API key » et copie la clé."},
   openai:{name:"ChatGPT (OpenAI)",model:"gpt-4.1-mini",keyUrl:"https://platform.openai.com/api-keys",keyHelp:"Payant (quelques centimes par analyse). Va sur platform.openai.com/api-keys, crée une clé et copie-la."},
   claude:{name:"Claude (Anthropic)",model:"claude-sonnet-5-5",keyUrl:"https://console.anthropic.com/settings/keys",keyHelp:"Payant (quelques centimes par analyse). Va sur console.anthropic.com, rubrique API Keys, crée une clé et copie-la."}
 };
 const LS=(k,v)=>{ try{ if(v===undefined) return localStorage.getItem(k); if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v); }catch{ return null; } };
+if(RELAY){ const o=document.createElement("option"); o.value="relais"; o.textContent="Claude, inclus (aucune clé à créer)"; $("#ai-prov").prepend(o);
+  const s=$("#ext-box > summary strong"); if(s){ s.firstChild.textContent="Analyse complète par Claude "; const op=s.querySelector(".opt"); if(op) op.textContent="(automatique)"; }
+  const p=$("#ext-box > p"); if(p) p.textContent="Claude propose une description pour chaque image, vérifie la tienne et mesure les contrastes. Elle se lance toute seule à chaque dépôt (20 à 60 secondes). Aucune clé ni aucun compte à créer."; }
 function syncProv(){
+  const isR=$("#ai-prov").value==="relais";
+  document.querySelectorAll(".aigrid label:last-child, .keyhelp:not(:last-of-type), #ext-box .adv").forEach(n=>n.hidden=isR);
+  if(isR){ $("#ai-key").value=""; return; }
   const p=PROV[$("#ai-prov").value]; $("#ai-model").value=LS("aa-model-"+$("#ai-prov").value)||p.model;
   $("#ai-key").value=LS("aa-key-"+$("#ai-prov").value)||""; $("#ai-keyhelp").textContent=p.keyHelp;
   const a=$("#ai-keylink"); a.href=p.keyUrl; a.textContent="Créer une clé "+p.name.split(" ")[0];
 }
-$("#ai-prov").value=LS("aa-prov")||"gemini"; syncProv();
+{ const saved=LS("aa-prov"); $("#ai-prov").value = saved&&(saved!=="relais"||RELAY) ? saved : (RELAY?"relais":"gemini"); } syncProv();
 $("#ai-prov").onchange=()=>{ LS("aa-prov",$("#ai-prov").value); syncProv(); };
 $("#ai-key").onchange=()=>{ const v=$("#ai-key").value.trim(); LS("aa-key-"+$("#ai-prov").value, v||null); };
 $("#ai-model").onchange=()=>{ LS("aa-model-"+$("#ai-prov").value,$("#ai-model").value.trim()||null); };
-$("#ai-auto").checked = LS("aa-auto")==="1";
-$("#ai-auto").onchange=()=>LS("aa-auto",$("#ai-auto").checked?"1":null);
-function autoIA(){ if($("#ai-auto").checked && $("#ai-key").value.trim() && state.media.length && !state.example) $("#ai-run").click(); }
+{ const a=LS("aa-auto"); $("#ai-auto").checked = a===null||a===undefined ? !!RELAY : a==="1"; }
+$("#ai-auto").onchange=()=>LS("aa-auto",$("#ai-auto").checked?"1":"0");
+function autoIA(){ if($("#ai-auto").checked && ($("#ai-prov").value==="relais"||$("#ai-key").value.trim()) && state.media.length && !state.example) $("#ai-run").click(); }
 $("#ai-forget").onclick=()=>{ LS("aa-key-"+$("#ai-prov").value,null); $("#ai-key").value=""; $("#ai-msg").textContent="Clé effacée de ce navigateur."; };
 
 function buildPrompt(nImg,vid){
@@ -1094,6 +1103,14 @@ const b64=(blob)=>new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()
 async function shrink(canvas,max=1400){ const s=Math.min(1,max/Math.max(canvas.width,canvas.height)); const c=document.createElement("canvas"); c.width=Math.round(canvas.width*s); c.height=Math.round(canvas.height*s); c.getContext("2d").drawImage(canvas,0,0,c.width,c.height); return new Promise(r=>c.toBlob(r,"image/jpeg",0.88)); }
 function parseJson(t){ try{ return JSON.parse(t); }catch{} const m=t.match(/```(?:json)?\s*([\s\S]*?)```/); if(m){ try{ return JSON.parse(m[1]); }catch{} } const a=t.indexOf("{"), b=t.lastIndexOf("}"); if(a>=0&&b>a){ try{ return JSON.parse(t.slice(a,b+1)); }catch{} } return null; }
 async function callProvider(prov,key,model,prompt,imgs,signal){
+  if(prov==="relais"){
+    const h={"Content-Type":"application/json"}; const code=LS("aa-code"); if(code) h["X-Access-Code"]=code;
+    const r=await fetch(RELAY,{method:"POST",signal,headers:h,body:JSON.stringify({prompt,images:imgs})});
+    const j=await r.json().catch(()=>null);
+    if(r.status===401 && j?.error==="code"){ throw Object.assign(new Error("Code d'accès manquant ou incorrect."),{relay:true}); }
+    if(!r.ok) throw Object.assign(new Error(j?.error||("Le relais a répondu "+r.status)),{relay:true});
+    return j?.text||"";
+  }
   if(prov==="gemini"){
     const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:"POST",signal,headers:{"Content-Type":"application/json","x-goog-api-key":key},
       body:JSON.stringify({contents:[{parts:[{text:prompt},...imgs.map(d=>({inline_data:{mime_type:"image/jpeg",data:d}}))]}],generationConfig:{responseMimeType:"application/json"}})});
@@ -1115,8 +1132,8 @@ let extCtl=null;
 $("#ai-run").onclick=async()=>{
   const prov=$("#ai-prov").value, key=$("#ai-key").value.trim(), model=$("#ai-model").value.trim()||PROV[prov].model;
   if(!state.media.length){ $("#ai-msg").textContent="Ajoute d'abord ton visuel (étape 1)."; return; }
-  if(!key){ $("#ai-msg").textContent="Colle d'abord ta clé dans le champ « Clé »."; $("#ai-key").focus(); return; }
-  LS("aa-key-"+prov,key);
+  if(!key && prov!=="relais"){ $("#ai-msg").textContent="Colle d'abord ta clé dans le champ « Clé »."; $("#ai-key").focus(); return; }
+  if(prov!=="relais") LS("aa-key-"+prov,key);
   extCtl=new AbortController(); busyStart("ia"); $("#ai-run").disabled=true; $("#ai-stop").hidden=false; $("#ai-msg").textContent=`${PROV[prov].name} analyse le visuel… (souvent 10 à 40 secondes)`;
   try{
     const vid=state.kind==="video"; let tgt, blobs;
@@ -1138,15 +1155,16 @@ $("#ai-run").onclick=async()=>{
     $("#ai-msg").textContent=`Analyse terminée avec ${PROV[prov].name}.`; busyEnd(`Analyse terminée avec ${PROV[prov].name}.`);
   }catch(e){
     if(e?.name==="AbortError") $("#ai-msg").textContent="Analyse arrêtée.";
+    else if(e?.relay) $("#ai-msg").textContent=String(e.message);
     else { const m=String(e?.message||e); $("#ai-msg").textContent = /key|api.?key|401|403|permission|unauth|invalid x-api/i.test(m) ? "La clé est refusée : vérifie que tu l'as copiée en entier, ou crée-en une nouvelle." : /quota|rate|429|limit/i.test(m) ? "Limite d'utilisation atteinte : réessaie plus tard." : /model|not found|404/i.test(m) ? "Ce modèle n'est pas disponible : remets le modèle proposé par défaut." : /Failed to fetch|NetworkError/i.test(m) ? "Impossible de joindre le service : vérifie ta connexion." : "L'analyse a échoué : "+m.slice(0,140); }
   }finally{ if(state.busy) busyEnd(null); $("#ai-run").disabled=false; $("#ai-stop").hidden=true; extCtl=null; }
 };
 $("#ai-stop").onclick=()=>extCtl?.abort();
 
-const LLM_NAME="l'IA";
+const LLM_NAME=RELAY?"Claude":"l'IA";
 async function llmJson(prompt,signal){
   const prov=$("#ai-prov").value, key=$("#ai-key").value.trim(), model=$("#ai-model").value.trim()||PROV[prov].model;
-  if(!key) throw {code:"nokey"};
+  if(!key && prov!=="relais") throw {code:"nokey"};
   const t=await callProvider(prov,key,model,prompt,[],signal); const j=parseJson(t); if(!j) throw {code:"invalid_json"}; return j;
 }
 
