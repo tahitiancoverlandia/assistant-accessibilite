@@ -1064,7 +1064,7 @@ function syncProv(){
   $("#ai-key").value=LS("aa-key-"+$("#ai-prov").value)||""; $("#ai-keyhelp").textContent=p.keyHelp;
   const a=$("#ai-keylink"); a.href=p.keyUrl; a.textContent="Créer une clé "+p.name.split(" ")[0];
 }
-{ const saved=LS("aa-prov"); $("#ai-prov").value = saved&&(saved!=="relais"||RELAY) ? saved : (RELAY?"relais":"gemini"); } syncProv();
+{ const saved=LS("aa-prov"); const usable = saved && (saved==="relais" ? !!RELAY : !!LS("aa-key-"+saved)); $("#ai-prov").value = usable ? saved : (RELAY?"relais":(saved&&saved!=="relais"?saved:"gemini")); } syncProv();
 $("#ai-prov").onchange=()=>{ LS("aa-prov",$("#ai-prov").value); syncProv(); };
 $("#ai-key").onchange=()=>{ const v=$("#ai-key").value.trim(); LS("aa-key-"+$("#ai-prov").value, v||null); };
 $("#ai-model").onchange=()=>{ LS("aa-model-"+$("#ai-prov").value,$("#ai-model").value.trim()||null); };
