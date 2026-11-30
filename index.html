@@ -432,6 +432,9 @@ const lin = (v) => { v/=255; return v<=0.03928 ? v/12.92 : Math.pow((v+0.055)/1.
 const lum = (c) => 0.2126*lin(c[0])+0.7152*lin(c[1])+0.0722*lin(c[2]);
 const ratio = (a,b) => { const x=lum(a), y=lum(b); return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05); };
 const fr = (n,d=1) => n.toFixed(d).replace(".",",");
+/* bandeau « jeu responsable » et pictogramme -18 : éléments réglementaires imposés, jamais analysés */
+const JR_RE=/jeux? d.?argent|hasard|dangereu|addiction|conflits? familiaux|pertes? d.?argent|joueurs.?info|info.?service|conseils sur|jouer comporte|comporte des risques|interdit aux mineurs|moins de 18|18 ans/i;
+const isJR=(e)=>{ const t=String(e?.texte||"").trim(); return !!e && (e.type==="jeu_responsable"||e.type==="moins18"||JR_RE.test(t)||/^\W*[-–]?\s*1\s?8\W*$/.test(t)); };
 const hex = (c) => "#"+c.map(v=>Math.round(v).toString(16).padStart(2,"0")).join("");
 
 function measureBox(m, box){ // box en % [x,y,w,h]
@@ -589,7 +592,7 @@ function evaluate(){
   const els=state.elements;
   if(!n) set("1.5","na","Ajoute une création.");
   else if(els && els.length){
-    const rows=els.filter(e=>e.m && e.type!=="logo");
+    const rows=els.filter(e=>e.m && e.type!=="logo" && !isJR(e));
     const fails=rows.filter(e=>e.m.ratio < (e.big?3:4.5));
     const worst=rows.reduce((p,e)=>!p||e.m.ratio<p.m.ratio?e:p,null);
     const src=state.elementsSource==="exemple"?" (mesuré sur l'exemple)":" (mesuré sur les pixels)";
@@ -801,7 +804,7 @@ function busyEnd(msg){
 }
 function renderBoxes(){
   const bl=$("#boxes"); if(!bl) return; bl.replaceChildren();
-  const els=(state.elements||[]).filter(e=>e.m && e.img===state.sel && e.type!=="logo");
+  const els=(state.elements||[]).filter(e=>e.m && e.img===state.sel && e.type!=="logo" && !isJR(e));
   const tog=$("#bx-tog"); tog.hidden = state.kind!=="image" || !els.length;
   if(state.kind!=="image" || !$("#bx-chk").checked || state.busy) return;
   els.forEach((e,i)=>{ const d=el("div","bx"+(e.m.ratio<(e.big?3:4.5)?" bad":"")); const [x,y,w,h]=e.box;
@@ -1090,6 +1093,7 @@ Réponds uniquement avec un objet JSON de cette forme, en français :
 Règles :
 - elements_texte : chaque ligne de texte lisible, une entrée par LIGNE ; "image" = index (0 = première) ; "box" = rectangle serré autour de la ligne, en pourcentage de la largeur et de la hauteur de l'image (0 à 100). Max 25 lignes.
 - infos_cles : gains, montants, dates, conditions écrits sur le visuel ; infos_absentes_legende : celles absentes de la légende.
+- Ignore complètement le bandeau de prévention « jeu responsable » (ex. « Les jeux d'argent et de hasard peuvent être dangereux… », « joueurs-info-service ») et le pictogramme -18 : ce sont des éléments réglementaires imposés, hors analyse. Ne les mets pas dans elements_texte, ne les reprends pas dans alt_proposes et ne les exige pas dans alt_evaluation.
 - alt_proposes : un texte alternatif par image (1 à 2 phrases : message, chiffres et dates clés, sans "image de").${vid?" [] pour une vidéo.":""}
 - alt_evaluation : pour chaque texte alternatif saisi, ok=false s'il manque une info clé, avec une remarque courte.${vid?" [] pour une vidéo.":""}
 - couleur_seule.probleme : true si une information n'est donnée que par une couleur.
