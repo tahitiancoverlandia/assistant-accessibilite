@@ -418,7 +418,7 @@ main{position:relative;z-index:1}
         <li><span class="n" aria-hidden="true">3</span>Contrastes suffisants</li>
         <li><span class="n" aria-hidden="true">4</span>Liens explicites</li>
       </ul>
-      <p class="privacy">Analyse par Claude (Anthropic), qui ne se sert pas de tes visuels pour entraîner ses modèles. Aucun compte à créer. Le bandeau jeu responsable et le -18 ne sont pas analysés.</p>
+      <p class="privacy">Analyse par Claude Sonnet 5.5 (Anthropic).</p>
     </div>
     <div class="home-r">
       <div class="ph"><div class="ph-scr">
@@ -1236,6 +1236,7 @@ async function callProvider(prov,key,model,prompt,imgs,signal){
     const j=await r.json().catch(()=>null);
     if(r.status===401 && j?.error==="code"){ throw Object.assign(new Error("Code d'accès manquant ou incorrect."),{relay:true}); }
     if(!r.ok) throw Object.assign(new Error(j?.error||("Le relais a répondu "+r.status)),{relay:true});
+    window.__relayModel=j?.model||"";
     return j?.text||"";
   }
   if(prov==="gemini"){
@@ -1279,7 +1280,8 @@ $("#ai-run").onclick=async()=>{
     }).filter(Boolean);
     if(els.length){ state.elements=els; state.elementsSource="IA"; }
     busyStep(2); await new Promise(r=>setTimeout(r,300));
-    $("#ai-msg").textContent=`Analyse terminée avec ${PROV[prov].name}.`; busyEnd(`Analyse terminée avec ${PROV[prov].name}.`);
+    const who = prov==="relais"&&window.__relayModel ? "Claude "+String(window.__relayModel).replace(/^claude-/,"").replace(/-(\d+)-(\d+)$/," $1.$2").replace(/-(\d+)$/," $1").replace(/^\w/,c=>c.toUpperCase()) : PROV[prov].name;
+    $("#ai-msg").textContent=`Analyse terminée avec ${who}.`; busyEnd(`Analyse terminée avec ${who}.`);
   }catch(e){
     if(e?.name==="AbortError") $("#ai-msg").textContent="Analyse arrêtée.";
     else if(e?.relay){ $("#ai-msg").textContent=String(e.message); setStatus("Analyse par Claude impossible : "+String(e.message)); }
