@@ -323,9 +323,11 @@ main{position:relative;z-index:1}
 .home .privacy{margin-top:14px}
 .ph{width:min(340px,100%);margin-inline:auto;border-radius:44px;padding:12px;background:#08090A;border:1px solid rgba(255,255,255,.14);box-shadow:0 0 0 6px rgba(26,117,187,.10),0 30px 80px rgba(0,0,0,.55),0 0 60px rgba(0,185,255,.12);position:relative}
 .ph::before{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:92px;height:24px;border-radius:14px;background:#000;z-index:2}
-.home .ph{aspect-ratio:9/18.5}
+.ph{aspect-ratio:9/18.5}
 .ph-scr{height:100%;border-radius:34px;overflow:hidden;background:#000;display:flex;flex-direction:column}
-.ph.live .ph-scr{min-height:540px}
+.ph.live .ph-scr{overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
+.ph.live .ph-scr::-webkit-scrollbar{display:none}
+.ph.live .post{flex:none;min-height:calc(100% - 48px)}
 .ph-drop-wrap{flex:1;display:flex}
 .ph .drop{flex:1;margin:54px 14px 14px;border:2px dashed rgba(0,185,255,.45);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:18px;background:radial-gradient(circle at 50% 40%,rgba(0,185,255,.12),transparent 70%)}
 .ph .drop.over{border-color:var(--accent);background:radial-gradient(circle at 50% 40%,rgba(0,185,255,.24),transparent 70%)}
