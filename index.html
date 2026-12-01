@@ -396,13 +396,13 @@ main{position:relative;z-index:1}
 .work-l .boxtog{flex-wrap:wrap;justify-content:center}
 
 /* ---------- effets : explosion de trèfles à la fin de l'analyse, cartes conformes scintillantes ---------- */
-.burst{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.burst{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .burst .bc{position:absolute;left:var(--ox);top:var(--oy);width:var(--sz);height:var(--sz);margin:calc(var(--sz) / -2) 0 0 calc(var(--sz) / -2);color:var(--c);opacity:0;animation:bcfly var(--d) cubic-bezier(.12,.75,.3,1) var(--dl) forwards;filter:drop-shadow(0 0 6px rgba(0,185,255,.55))}
 .burst .bc svg{width:100%;height:100%;display:block}
 @keyframes bcfly{0%{opacity:0;transform:translate(0,0) scale(.2) rotate(0deg)}12%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(var(--s)) rotate(var(--r))}}
 .burst .ring{position:absolute;left:var(--ox);top:var(--oy);width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:3px solid rgba(0,185,255,.9);box-shadow:0 0 30px rgba(0,185,255,.8),inset 0 0 20px rgba(255,255,255,.6);animation:bcring .9s ease-out forwards}
 @keyframes bcring{0%{transform:scale(.2);opacity:1}100%{transform:scale(9);opacity:0}}
-.burst .flash{position:absolute;left:var(--ox);top:var(--oy);width:220px;height:220px;margin:-110px 0 0 -110px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.9),rgba(0,185,255,.45) 35%,transparent 70%);animation:bcflash .7s ease-out forwards}
+.burst .flash{position:absolute;left:var(--ox);top:var(--oy);width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.9),rgba(0,185,255,.45) 35%,transparent 70%);animation:bcflash .7s ease-out forwards}
 @keyframes bcflash{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.6);opacity:0}}
 .bpc{position:relative}
 .bpc>*{position:relative;z-index:1}
@@ -944,9 +944,9 @@ function cloverBurst(){
   if(ph){ const r=ph.getBoundingClientRect(); if(r.width){ ox=r.left+r.width/2; oy=Math.min(Math.max(r.top+r.height*0.4,80),innerHeight-80); } }
   const w=el("div","burst"); w.setAttribute("aria-hidden","true"); w.style.setProperty("--ox",ox+"px"); w.style.setProperty("--oy",oy+"px");
   w.append(el("div","flash"),el("div","ring"));
-  const cols=["#00B9FF","#4FA3FF","#1A75BB","#FFFFFF","#7FD6FF","#32377D"]; const N=26;
-  for(let i=0;i<N;i++){ const a=(i/N)*Math.PI*2+Math.random()*0.4, dist=160+Math.random()*Math.min(innerWidth,900)*0.45;
-    const c=el("span","bc"); c.innerHTML=CLOVER_SVG; const sz=14+Math.random()*30;
+  const cols=["#00B9FF","#4FA3FF","#1A75BB","#FFFFFF","#7FD6FF","#32377D"]; const N=30;
+  for(let i=0;i<N;i++){ const a=(i/N)*Math.PI*2+Math.random()*0.4, dist=220+Math.random()*Math.min(innerWidth,1000)*0.5;
+    const c=el("span","bc"); c.innerHTML=CLOVER_SVG; const sz=20+Math.random()*38;
     c.style.cssText=`--sz:${sz}px;--c:${cols[i%cols.length]};--dx:${Math.cos(a)*dist}px;--dy:${Math.sin(a)*dist+60}px;--r:${(Math.random()*540-270)|0}deg;--s:${(0.8+Math.random()*0.9).toFixed(2)};--d:${(1.1+Math.random()*0.6).toFixed(2)}s;--dl:${(Math.random()*0.12).toFixed(2)}s`;
     w.append(c); }
   document.body.append(w); setTimeout(()=>w.remove(),2200);
